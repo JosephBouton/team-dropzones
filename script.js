@@ -1,0 +1,149 @@
+// === TES DONNÉES ICI ===
+// x, y = position en % sur l'image (0 à 100)
+// size = diamètre de la zone en % de la largeur de l'image
+const zones = [
+  {
+    nom: "Marina",
+    x: 33,
+    y: 25,
+    size: 8,
+    equipes: [
+      { nom: "Team Alpha", drops: 12, winrate: 58 },
+      { nom: "Team Bravo", drops: 5, winrate: 40 }
+    ]
+  },
+  {
+    nom: "Vista Hills",
+    x: 43,
+    y: 20,
+    size: 10,
+    equipes: [
+      { nom: "Team Alpha", drops: 3, winrate: 33 }
+    ]
+  },
+{
+    nom: "Crash Site",
+    x: 44,
+    y: 34,
+    size: 8,
+    equipes: [
+      { nom: "Team Alpha", drops: 12, winrate: 58 },
+      { nom: "Team Bravo", drops: 5, winrate: 40 }
+    ]
+  },
+
+{
+    nom: "Golf Course",
+    x: 53,
+    y: 26,
+    size: 8,
+    equipes: [
+      { nom: "Team Alpha", drops: 12, winrate: 58 },
+      { nom: "Team Bravo", drops: 5, winrate: 40 }
+    ]
+  },
+{
+    nom: "Evac Alpha",
+    x: 30,
+    y: 39,
+    size: 8,
+    equipes: [
+      { nom: "Team Alpha", drops: 12, winrate: 58 },
+      { nom: "Team Bravo", drops: 5, winrate: 40 }
+    ]
+  },
+{
+    nom: "Downtown",
+    x: 39,
+    y: 49,
+    size: 8,
+    equipes: [
+      { nom: "Team Alpha", drops: 12, winrate: 58 },
+      { nom: "Team Bravo", drops: 5, winrate: 40 }
+    ]
+  },
+{
+    nom: "Ocean Park",
+    x: 30,
+    y: 56,
+    size: 8,
+    equipes: [
+      { nom: "Team Alpha", drops: 12, winrate: 58 },
+      { nom: "Team Bravo", drops: 5, winrate: 40 }
+    ]
+  },
+  {
+    nom: "Boutique District",
+    x: 39,
+    y: 62,
+    size: 8,
+    equipes: [
+      { nom: "Team Alpha", drops: 12, winrate: 58 },
+      { nom: "Team Bravo", drops: 5, winrate: 40 }
+    ]
+  },
+    {
+    nom: "Lighthouse",
+    x: 33,
+    y: 73.5,
+    size: 8,
+    equipes: [
+      { nom: "Team Alpha", drops: 12, winrate: 58 },
+      { nom: "Team Bravo", drops: 5, winrate: 40 }
+    ]
+  }
+
+
+
+  // Ajoute tes zones ici...
+];
+
+// === CODE (pas besoin d'y toucher) ===
+const container = document.getElementById("map-container");
+const panel = document.getElementById("info-panel");
+
+zones.forEach(zone => {
+  const el = document.createElement("div");
+  el.className = "zone";
+  el.style.left = zone.x + "%";
+  el.style.top = zone.y + "%";
+  el.style.width = zone.size + "%";
+  el.style.aspectRatio = "1 / 1";
+  el.title = zone.nom;
+
+  el.addEventListener("click", () => {
+    document.querySelectorAll(".zone").forEach(z => z.classList.remove("active"));
+    el.classList.add("active");
+    afficherInfos(zone);
+  });
+
+  container.appendChild(el);
+});
+
+function afficherInfos(zone) {
+  let html = `<h2>${zone.nom}</h2>`;
+  if (zone.equipes.length === 0) {
+    html += "<p>Aucune donnée.</p>";
+  } else {
+    zone.equipes.forEach(e => {
+      html += `
+        <div class="team">
+          <strong>${e.nom}</strong><br>
+          Drops : ${e.drops}<br>
+          Winrate : ${e.winrate}%
+        </div>`;
+    });
+  }
+
+  panel.innerHTML = html;
+}
+
+// === OUTIL TEMPORAIRE : trouver les coordonnées ===
+// Clique sur la carte, regarde la console (F12).
+// À SUPPRIMER une fois les zones placées.
+document.getElementById("map").addEventListener("click", e => {
+  const r = e.target.getBoundingClientRect();
+  const x = ((e.clientX - r.left) / r.width * 100).toFixed(1);
+  const y = ((e.clientY - r.top) / r.height * 100).toFixed(1);
+  console.log(`x: ${x}, y: ${y}`);
+});

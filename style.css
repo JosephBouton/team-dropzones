@@ -1,0 +1,63 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: #12151a;
+  color: #e8e8e8;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  text-align: center;
+  padding: 16px;
+}
+
+main {
+  display: flex;
+  gap: 16px;
+  padding: 16px;
+  align-items: flex-start;
+}
+
+#map-container {
+  position: relative;
+  flex: 1;
+}
+
+#map {
+  width: 100%;
+  display: block;
+  border-radius: 8px;
+}
+
+/* Les zones cliquables */
+.zone {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  border: 2px solid rgba(255, 140, 0, 0.9);
+  background: rgba(255, 140, 0, 0.25);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.zone:hover,
+.zone.active {
+  background: rgba(255, 140, 0, 0.6);
+}
+
+#info-panel {
+  width: 320px;
+  background: #1c2129;
+  padding: 16px;
+  border-radius: 8px;
+}
+
+#info-panel h2 { margin-bottom: 12px; color: #ff8c00; }
+.team { padding: 8px 0; border-bottom: 1px solid #2d3440; }
+.team:last-child { border-bottom: none; }
+
+/* Mobile */
+@media (max-width: 800px) {
+  main { flex-direction: column; }
+  #info-panel { width: 100%; }
+}
