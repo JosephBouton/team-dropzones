@@ -205,7 +205,7 @@ const zones = [
     {
     nom: "Treatment Plant",
     x: 77,
-    y: 76,5,
+    y: 76.5,
     size: 6,
     equipes: [
       { nom: "Team Alpha", drops: 12, winrate: 58 },
