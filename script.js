@@ -91,6 +91,46 @@ const zones = [
       { nom: "Team Alpha", drops: 12, winrate: 58 },
       { nom: "Team Bravo", drops: 5, winrate: 40 }
     ]
+  },
+      {
+    nom: "Defense Nexus",
+    x: 53,
+    y: 59,
+    size: 8,
+    equipes: [
+      { nom: "Team Alpha", drops: 12, winrate: 58 },
+      { nom: "Team Bravo", drops: 5, winrate: 40 }
+    ]
+  },
+  {
+      nom: "Defense Nexus",
+    x: 51,
+    y: 84,
+    size: 8,
+    equipes: [
+      { nom: "Team Alpha", drops: 12, winrate: 58 },
+      { nom: "Team Bravo", drops: 5, winrate: 40 }
+    ]
+  },
+  {
+    nom: "Evac Bravo",
+    x: 62,
+    y: 73,
+    size: 8,
+    equipes: [
+      { nom: "Team Alpha", drops: 12, winrate: 58 },
+      { nom: "Team Bravo", drops: 5, winrate: 40 }
+    ]
+  },
+{
+    nom: "Security Gate",
+    x: 63,
+    y: 73,
+    size: 8,
+    equipes: [
+      { nom: "Team Alpha", drops: 12, winrate: 58 },
+      { nom: "Team Bravo", drops: 5, winrate: 40 }
+    ]
   }
 
 
