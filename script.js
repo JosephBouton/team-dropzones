@@ -103,7 +103,7 @@ const zones = [
     ]
   },
   {
-      nom: "Defense Nexus",
+      nom: "Evac Bravo",
     x: 51,
     y: 84,
     size: 8,
@@ -113,7 +113,7 @@ const zones = [
     ]
   },
   {
-    nom: "Evac Bravo",
+    nom: "Security Gate",
     x: 62,
     y: 73,
     size: 8,
@@ -123,9 +123,9 @@ const zones = [
     ]
   },
 {
-    nom: "Security Gate",
-    x: 63,
-    y: 73,
+    nom: "Ground Zero",
+    x: 57,
+    y: 43.5,
     size: 8,
     equipes: [
       { nom: "Team Alpha", drops: 12, winrate: 58 },
