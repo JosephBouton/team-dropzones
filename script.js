@@ -211,7 +211,7 @@ const zones = [
       { nom: "Team Alpha", drops: 12, winrate: 58 },
       { nom: "Team Bravo", drops: 5, winrate: 40 }
     ]
-  },
+  }
 
 
 
