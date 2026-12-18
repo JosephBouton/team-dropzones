@@ -2,6 +2,7 @@
 // x, y = position en % sur l'image (0 à 100)
 // size = diamètre de la zone en % de la largeur de l'image
 // winrate: null = pas encore de donnée (affiche "N/A")
+// equipes: [] = aucune info -> la zone sera grise
 const zones = [
   {
     nom: "Marina",
@@ -226,6 +227,8 @@ const panel = document.getElementById("info-panel");
 zones.forEach(zone => {
   const el = document.createElement("div");
   el.className = "zone";
+  // Jaune si la zone a des infos, grise sinon
+  el.classList.add(zone.equipes.length > 0 ? "has-data" : "no-data");
   el.style.left = zone.x + "%";
   el.style.top = zone.y + "%";
   el.style.width = zone.size + "%";
