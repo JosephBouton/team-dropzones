@@ -40,9 +40,24 @@ main {
   transition: background 0.2s;
 }
 
-.zone:hover,
-.zone.active {
-  background: rgba(255, 140, 0, 0.6);
+/* Zone avec des infos : jaune */
+.zone.has-data {
+  border-color: rgba(255, 210, 0, 0.95);
+  background: rgba(255, 210, 0, 0.25);
+}
+.zone.has-data:hover,
+.zone.has-data.active {
+  background: rgba(255, 210, 0, 0.6);
+}
+
+/* Zone sans infos : grise */
+.zone.no-data {
+  border-color: rgba(150, 150, 150, 0.9);
+  background: rgba(150, 150, 150, 0.25);
+}
+.zone.no-data:hover,
+.zone.no-data.active {
+  background: rgba(150, 150, 150, 0.55);
 }
 
 #info-panel {
