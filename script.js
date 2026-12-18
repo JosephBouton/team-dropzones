@@ -1,6 +1,7 @@
 // === TES DONNÉES ICI ===
 // x, y = position en % sur l'image (0 à 100)
 // size = diamètre de la zone en % de la largeur de l'image
+// winrate: null = pas encore de donnée (affiche "N/A")
 const zones = [
   {
     nom: "Marina",
@@ -8,7 +9,7 @@ const zones = [
     y: 25,
     size: 8,
     equipes: [
-      { nom: "HARD TIMES", drops: 3, winrate:  }
+      { nom: "HARD TIMES", drops: 3, winrate: null }
     ]
   },
   {
@@ -17,21 +18,19 @@ const zones = [
     y: 20,
     size: 8,
     equipes: [
-      { nom: "67 on the field", drops: 4, winrate: }
+      { nom: "67 on the field", drops: 4, winrate: null }
     ]
   },
-{
+  {
     nom: "Crash Site",
     x: 44,
     y: 34,
     size: 8,
     equipes: [
-      { nom: "Try Again", drops: 1, winrate:  }
-
+      { nom: "Try Again", drops: 1, winrate: null }
     ]
   },
-
-{
+  {
     nom: "Golf Course",
     x: 53,
     y: 26,
@@ -41,7 +40,7 @@ const zones = [
       { nom: "Team Bravo", drops: 5, winrate: 40 }
     ]
   },
-{
+  {
     nom: "Evac Alpha",
     x: 30,
     y: 39,
@@ -51,7 +50,7 @@ const zones = [
       { nom: "Team Bravo", drops: 5, winrate: 40 }
     ]
   },
-{
+  {
     nom: "Downtown",
     x: 39,
     y: 49,
@@ -61,7 +60,7 @@ const zones = [
       { nom: "Team Bravo", drops: 5, winrate: 40 }
     ]
   },
-{
+  {
     nom: "Ocean Park",
     x: 30,
     y: 56,
@@ -81,7 +80,7 @@ const zones = [
       { nom: "Team Bravo", drops: 5, winrate: 40 }
     ]
   },
-    {
+  {
     nom: "Lighthouse",
     x: 33,
     y: 73.5,
@@ -91,7 +90,7 @@ const zones = [
       { nom: "Team Bravo", drops: 5, winrate: 40 }
     ]
   },
-      {
+  {
     nom: "Defense Nexus",
     x: 53,
     y: 59,
@@ -102,7 +101,7 @@ const zones = [
     ]
   },
   {
-      nom: "Evac Bravo",
+    nom: "Evac Bravo",
     x: 51,
     y: 84,
     size: 8,
@@ -121,7 +120,7 @@ const zones = [
       { nom: "Team Bravo", drops: 5, winrate: 40 }
     ]
   },
-{
+  {
     nom: "Ground Zero",
     x: 57,
     y: 43.5,
@@ -151,7 +150,7 @@ const zones = [
       { nom: "Team Bravo", drops: 5, winrate: 40 }
     ]
   },
-    {
+  {
     nom: "Chemical Storage",
     x: 67,
     y: 37,
@@ -161,7 +160,7 @@ const zones = [
       { nom: "Team Bravo", drops: 5, winrate: 40 }
     ]
   },
-    {
+  {
     nom: "Area 22B",
     x: 69,
     y: 20,
@@ -171,7 +170,7 @@ const zones = [
       { nom: "Team Bravo", drops: 5, winrate: 40 }
     ]
   },
-    {
+  {
     nom: "Combat Training",
     x: 81,
     y: 32,
@@ -180,34 +179,34 @@ const zones = [
       { nom: "HARD TIMES", drops: 2, winrate: 0 }
     ]
   },
-    {
+  {
     nom: "The Seal",
     x: 76,
     y: 47,
     size: 8,
     equipes: [
-      { nom: "Try Again", drops: 1, winrate:  }
+      { nom: "Try Again", drops: 1, winrate: null }
     ]
   },
-    {
+  {
     nom: "Radar Site",
     x: 79,
     y: 56,
     size: 8,
     equipes: [
-      { nom: "Try Again", drops: 2, winrate:  }
+      { nom: "Try Again", drops: 2, winrate: null }
     ]
   },
-    {
+  {
     nom: "Treatment Plant",
     x: 77,
     y: 76.5,
     size: 8,
     equipes: [
-      { nom: "HARD TIMES", drops: 1, winrate:  }
+      { nom: "HARD TIMES", drops: 1, winrate: null }
     ]
   },
-      {
+  {
     nom: "USS Grant",
     x: 55,
     y: 95,
@@ -216,9 +215,6 @@ const zones = [
       { nom: "BurnsFamilyTeam", drops: 4, winrate: 25 }
     ]
   }
-
-
-
 
   // Ajoute tes zones ici...
 ];
@@ -251,11 +247,14 @@ function afficherInfos(zone) {
     html += "<p>Aucune donnée.</p>";
   } else {
     zone.equipes.forEach(e => {
+      const winrateTexte = (e.winrate === null || e.winrate === undefined)
+        ? "N/A"
+        : e.winrate + "%";
       html += `
         <div class="team">
           <strong>${e.nom}</strong><br>
           Drops : ${e.drops}<br>
-          Winrate : ${e.winrate}%
+          Winrate : ${winrateTexte}
         </div>`;
     });
   }
@@ -267,7 +266,7 @@ function afficherInfos(zone) {
 // Clique sur la carte, regarde la console (F12).
 // À SUPPRIMER une fois les zones placées.
 document.getElementById("map").addEventListener("click", e => {
-  const r = e.target.getBoundingClientRect();
+  const r = document.getElementById("map").getBoundingClientRect();
   const x = ((e.clientX - r.left) / r.width * 100).toFixed(1);
   const y = ((e.clientY - r.top) / r.height * 100).toFixed(1);
   console.log(`x: ${x}, y: ${y}`);
