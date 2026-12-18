@@ -8,17 +8,16 @@ const zones = [
     y: 25,
     size: 8,
     equipes: [
-      { nom: "Team Alpha", drops: 12, winrate: 58 },
-      { nom: "Team Bravo", drops: 5, winrate: 40 }
+      { nom: "HARD TIMES", drops: 3, winrate:  }
     ]
   },
   {
     nom: "Vista Hills",
     x: 43,
     y: 20,
-    size: 10,
+    size: 8,
     equipes: [
-      { nom: "Team Alpha", drops: 3, winrate: 33 }
+      { nom: "67 on the field", drops: 4, winrate: }
     ]
   },
 {
@@ -27,8 +26,8 @@ const zones = [
     y: 34,
     size: 8,
     equipes: [
-      { nom: "Team Alpha", drops: 12, winrate: 58 },
-      { nom: "Team Bravo", drops: 5, winrate: 40 }
+      { nom: "Try Again", drops: 1, winrate:  }
+
     ]
   },
 
@@ -146,7 +145,7 @@ const zones = [
     nom: "Lyndon Oilworks",
     x: 62,
     y: 54,
-    size: 6,
+    size: 8,
     equipes: [
       { nom: "Team Alpha", drops: 12, winrate: 58 },
       { nom: "Team Bravo", drops: 5, winrate: 40 }
@@ -156,7 +155,7 @@ const zones = [
     nom: "Chemical Storage",
     x: 67,
     y: 37,
-    size: 6,
+    size: 8,
     equipes: [
       { nom: "Team Alpha", drops: 12, winrate: 58 },
       { nom: "Team Bravo", drops: 5, winrate: 40 }
@@ -178,40 +177,46 @@ const zones = [
     y: 32,
     size: 8,
     equipes: [
-      { nom: "Team Alpha", drops: 12, winrate: 58 },
-      { nom: "Team Bravo", drops: 5, winrate: 40 }
+      { nom: "HARD TIMES", drops: 2, winrate: 0 }
     ]
   },
     {
     nom: "The Seal",
     x: 76,
     y: 47,
-    size: 6,
+    size: 8,
     equipes: [
-      { nom: "Team Alpha", drops: 12, winrate: 58 },
-      { nom: "Team Bravo", drops: 5, winrate: 40 }
+      { nom: "Try Again", drops: 1, winrate:  }
     ]
   },
     {
     nom: "Radar Site",
     x: 79,
     y: 56,
-    size: 6,
+    size: 8,
     equipes: [
-      { nom: "Team Alpha", drops: 12, winrate: 58 },
-      { nom: "Team Bravo", drops: 5, winrate: 40 }
+      { nom: "Try Again", drops: 2, winrate:  }
     ]
   },
     {
     nom: "Treatment Plant",
     x: 77,
     y: 76.5,
-    size: 6,
+    size: 8,
     equipes: [
-      { nom: "Team Alpha", drops: 12, winrate: 58 },
-      { nom: "Team Bravo", drops: 5, winrate: 40 }
+      { nom: "HARD TIMES", drops: 1, winrate:  }
+    ]
+  },
+      {
+    nom: "USS Grant",
+    x: 55,
+    y: 95,
+    size: 8,
+    equipes: [
+      { nom: "BurnsFamilyTeam", drops: 4, winrate: 25 }
     ]
   }
+
 
 
 
