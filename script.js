@@ -36,140 +36,98 @@ const zones = [
     x: 53,
     y: 26,
     size: 8,
-    equipes: [
-      { nom: "Team Alpha", drops: 12, winrate: 58 },
-      { nom: "Team Bravo", drops: 5, winrate: 40 }
-    ]
+    equipes: []
   },
   {
     nom: "Evac Alpha",
     x: 30,
     y: 39,
     size: 8,
-    equipes: [
-      { nom: "Team Alpha", drops: 12, winrate: 58 },
-      { nom: "Team Bravo", drops: 5, winrate: 40 }
-    ]
+    equipes: []
   },
   {
     nom: "Downtown",
     x: 39,
     y: 49,
     size: 8,
-    equipes: [
-      { nom: "Team Alpha", drops: 12, winrate: 58 },
-      { nom: "Team Bravo", drops: 5, winrate: 40 }
-    ]
+    equipes: []
   },
   {
     nom: "Ocean Park",
     x: 30,
     y: 56,
     size: 8,
-    equipes: [
-      { nom: "Team Alpha", drops: 12, winrate: 58 },
-      { nom: "Team Bravo", drops: 5, winrate: 40 }
-    ]
+    equipes: []
   },
   {
     nom: "Boutique District",
     x: 39,
     y: 62,
     size: 8,
-    equipes: [
-      { nom: "Team Alpha", drops: 12, winrate: 58 },
-      { nom: "Team Bravo", drops: 5, winrate: 40 }
-    ]
+    equipes: []
   },
   {
     nom: "Lighthouse",
     x: 33,
     y: 73.5,
     size: 8,
-    equipes: [
-      { nom: "Team Alpha", drops: 12, winrate: 58 },
-      { nom: "Team Bravo", drops: 5, winrate: 40 }
-    ]
+    equipes: []
   },
   {
     nom: "Defense Nexus",
     x: 53,
     y: 59,
     size: 8,
-    equipes: [
-      { nom: "Team Alpha", drops: 12, winrate: 58 },
-      { nom: "Team Bravo", drops: 5, winrate: 40 }
-    ]
+    equipes: []
   },
   {
     nom: "Evac Bravo",
     x: 51,
     y: 84,
     size: 8,
-    equipes: [
-      { nom: "Team Alpha", drops: 12, winrate: 58 },
-      { nom: "Team Bravo", drops: 5, winrate: 40 }
-    ]
+    equipes: []
   },
   {
     nom: "Security Gate",
     x: 62,
     y: 73,
     size: 8,
-    equipes: [
-      { nom: "Team Alpha", drops: 12, winrate: 58 },
-      { nom: "Team Bravo", drops: 5, winrate: 40 }
-    ]
+    equipes: []
   },
   {
     nom: "Ground Zero",
     x: 57,
     y: 43.5,
     size: 8,
-    equipes: [
-      { nom: "Team Alpha", drops: 12, winrate: 58 },
-      { nom: "Team Bravo", drops: 5, winrate: 40 }
-    ]
+    equipes: []
   },
   {
     nom: "Redline Storage",
     x: 69,
     y: 63,
     size: 8,
-    equipes: [
-      { nom: "Team Alpha", drops: 12, winrate: 58 },
-      { nom: "Team Bravo", drops: 5, winrate: 40 }
-    ]
+    equipes: []
   },
   {
     nom: "Lyndon Oilworks",
     x: 62,
     y: 54,
     size: 8,
-    equipes: [
-      { nom: "Team Alpha", drops: 12, winrate: 58 },
-      { nom: "Team Bravo", drops: 5, winrate: 40 }
-    ]
+    equipes: []
   },
   {
     nom: "Chemical Storage",
     x: 67,
     y: 37,
     size: 8,
-    equipes: [
-      { nom: "Team Alpha", drops: 12, winrate: 58 },
-      { nom: "Team Bravo", drops: 5, winrate: 40 }
-    ]
+    equipes: []
   },
   {
     nom: "Area 22B",
     x: 69,
     y: 20,
     size: 8,
-    equipes: [
-      { nom: "Team Alpha", drops: 12, winrate: 58 },
-      { nom: "Team Bravo", drops: 5, winrate: 40 }
-    ]
+    equipes: []
   },
   {
     nom: "Combat Training",
