@@ -10,7 +10,7 @@ const zones = [
     y: 25,
     size: 8,
     equipes: [
-      { nom: "HARD TIMES", drops: 3, winrate: null }
+      { nom: "HARD TIMES", drops: 5, winrate: null }
     ]
   },
   {
@@ -19,7 +19,7 @@ const zones = [
     y: 20,
     size: 8,
     equipes: [
-      { nom: "67 on the field", drops: 4, winrate: null }
+      { nom: "67 on the field", drops: 7, winrate: null }
     ]
   },
   {
@@ -120,7 +120,9 @@ const zones = [
     x: 67,
     y: 37,
     size: 8,
-    equipes: []
+    equipes: [
+      { nom: "ZIGOUIGOUI", drops: 4, winrate: 0 }
+    ]
   },
   {
     nom: "Area 22B",
@@ -162,7 +164,8 @@ const zones = [
     y: 76.5,
     size: 8,
     equipes: [
-      { nom: "HARD TIMES", drops: 1, winrate: null }
+      { nom: "HARD TIMES", drops: 3, winrate: null },
+      { nom: "67 on the field", drops: 1, winrate: null }
     ]
   },
   {
@@ -171,7 +174,8 @@ const zones = [
     y: 95,
     size: 8,
     equipes: [
-      { nom: "BurnsFamilyTeam", drops: 4, winrate: 25 }
+      { nom: "BurnsFamilyTeam", drops: 4, winrate: 25 },
+      { nom: "UAE GAMING", drops: 1, winrate: 0 }
     ]
   }
 
