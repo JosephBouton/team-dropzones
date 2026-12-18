@@ -185,33 +185,77 @@ const zones = [
 // === CODE (pas besoin d'y toucher) ===
 const container = document.getElementById("map-container");
 const panel = document.getElementById("info-panel");
+const filtre = document.getElementById("team-filter");
 
-zones.forEach(zone => {
-  const el = document.createElement("div");
-  el.className = "zone";
-  // Jaune si la zone a des infos, grise sinon
-  el.classList.add(zone.equipes.length > 0 ? "has-data" : "no-data");
-  el.style.left = zone.x + "%";
-  el.style.top = zone.y + "%";
-  el.style.width = zone.size + "%";
-  el.style.aspectRatio = "1 / 1";
-  el.title = zone.nom;
+let zoneSelectionnee = null;   // zone actuellement ouverte dans le panneau
+const elements = [];           // { zone, el } pour pouvoir recolorer
 
-  el.addEventListener("click", () => {
-    document.querySelectorAll(".zone").forEach(z => z.classList.remove("active"));
-    el.classList.add("active");
-    afficherInfos(zone);
+// Équipes visibles d'une zone selon le filtre actuel
+function equipesVisibles(zone) {
+  const choix = filtre.value;
+  if (choix === "") return zone.equipes;
+  return zone.equipes.filter(e => e.nom === choix);
+}
+
+// Remplit le menu déroulant avec toutes les équipes trouvées dans les données
+function remplirFiltre() {
+  const noms = new Set();
+  zones.forEach(z => z.equipes.forEach(e => noms.add(e.nom)));
+  [...noms]
+    .sort((a, b) => a.localeCompare(b, "fr", { sensitivity: "base" }))
+    .forEach(nom => {
+      const opt = document.createElement("option");
+      opt.value = nom;
+      opt.textContent = nom;
+      filtre.appendChild(opt);
+    });
+}
+
+// Jaune si l'équipe filtrée (ou n'importe laquelle) a des données, gris sinon
+function mettreAJourCouleurs() {
+  elements.forEach(({ zone, el }) => {
+    const aDesDonnees = equipesVisibles(zone).length > 0;
+    el.classList.toggle("has-data", aDesDonnees);
+    el.classList.toggle("no-data", !aDesDonnees);
   });
+}
 
-  container.appendChild(el);
-});
+function creerZones() {
+  zones.forEach(zone => {
+    const el = document.createElement("div");
+    el.className = "zone";
+    el.style.left = zone.x + "%";
+    el.style.top = zone.y + "%";
+    el.style.width = zone.size + "%";
+    el.style.aspectRatio = "1 / 1";
+    el.title = zone.nom;
+
+    el.addEventListener("click", () => {
+      document.querySelectorAll(".zone").forEach(z => z.classList.remove("active"));
+      el.classList.add("active");
+      zoneSelectionnee = zone;
+      afficherInfos(zone);
+    });
+
+    container.appendChild(el);
+    elements.push({ zone, el });
+  });
+}
 
 function afficherInfos(zone) {
+  const equipes = equipesVisibles(zone);
   let html = `<h2>${zone.nom}</h2>`;
-  if (zone.equipes.length === 0) {
-    html += "<p>Aucune donnée.</p>";
+
+  if (filtre.value !== "") {
+    html += `<p class="filter-note">Filtre : ${filtre.value}</p>`;
+  }
+
+  if (equipes.length === 0) {
+    html += filtre.value === ""
+      ? "<p>Aucune donnée.</p>"
+      : "<p>Aucune donnée pour cette équipe sur cette zone.</p>";
   } else {
-    zone.equipes.forEach(e => {
+    equipes.forEach(e => {
       const winrateTexte = (e.winrate === null || e.winrate === undefined)
         ? "N/A"
         : e.winrate + "%";
@@ -226,6 +270,16 @@ function afficherInfos(zone) {
 
   panel.innerHTML = html;
 }
+
+// Quand on change de filtre : recolore la carte et met à jour le panneau
+filtre.addEventListener("change", () => {
+  mettreAJourCouleurs();
+  if (zoneSelectionnee) afficherInfos(zoneSelectionnee);
+});
+
+remplirFiltre();
+creerZones();
+mettreAJourCouleurs();
 
 // === OUTIL TEMPORAIRE : trouver les coordonnées ===
 // Clique sur la carte, regarde la console (F12).
