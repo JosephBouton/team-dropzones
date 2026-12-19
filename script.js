@@ -10,7 +10,10 @@ const zones = [
     y: 25,
     size: 8,
     equipes: [
-      { nom: "HARD TIMES", drops: 5, winrate: null }
+      { nom: "4 AND HALF SWEDE", drops: 1, winrate: null },
+      { nom: "AimAssistAbuser", drops: 4, winrate: null },
+      { nom: "Black Templars", drops: 1, winrate: null },
+      { nom: "Maricarmen", drops: 1, winrate: null }
     ]
   },
   {
@@ -18,9 +21,7 @@ const zones = [
     x: 43,
     y: 20,
     size: 8,
-    equipes: [
-      { nom: "67 on the field", drops: 7, winrate: null }
-    ]
+    equipes: [ ]
   },
   {
     nom: "Crash Site",
@@ -28,7 +29,7 @@ const zones = [
     y: 34,
     size: 8,
     equipes: [
-      { nom: "Try Again", drops: 1, winrate: null }
+      { nom: "Loot Goblins", drops: 4, winrate: null }
     ]
   },
   {
@@ -36,7 +37,7 @@ const zones = [
     x: 53,
     y: 26,
     size: 8,
-    equipes: []
+    equipes: [ { nom: "To Be Announced", drops: 4, winrate: null }]
   },
   {
     nom: "Evac Alpha",
@@ -50,14 +51,19 @@ const zones = [
     x: 39,
     y: 49,
     size: 8,
-    equipes: []
+    equipes: [ 
+      { nom: "JEHP", drops: 1, winrate: null },
+       { nom: "Maricarmen", drops: 1, winrate: null }
+             ]
   },
   {
     nom: "Ocean Park",
     x: 30,
     y: 56,
     size: 8,
-    equipes: []
+    equipes: [
+      { nom: "Maricarmen", drops: 1, winrate: null }
+    ]
   },
   {
     nom: "Boutique District",
@@ -71,14 +77,15 @@ const zones = [
     x: 33,
     y: 73.5,
     size: 8,
-    equipes: []
+    equipes: [ { nom: "Black Templars", drops: 1, winrate: null }]
   },
   {
     nom: "Defense Nexus",
     x: 53,
     y: 59,
     size: 8,
-    equipes: []
+    equipes: [{ nom: "AimAssistAbuser", drops: 1, winrate: null },
+             { nom: "Diaz Academy", drops: 6, winrate: null }]
   },
   {
     nom: "Evac Bravo",
@@ -92,7 +99,7 @@ const zones = [
     x: 62,
     y: 73,
     size: 8,
-    equipes: []
+    equipes: [{ nom: "Black Templars", drops: 1, winrate: null }]
   },
   {
     nom: "Ground Zero",
@@ -106,48 +113,46 @@ const zones = [
     x: 69,
     y: 63,
     size: 8,
-    equipes: []
+    equipes: [
+      { nom: "AimAssistAbuser", drops: 1, winrate: null },
+      { nom: "JEHP", drops: 5, winrate: null },
+       { nom: "Maricarmen", drops: 2, winrate: null }
+    ]
   },
   {
     nom: "Lyndon Oilworks",
     x: 62,
     y: 54,
     size: 8,
-    equipes: []
+    equipes: [ { nom: "HUNT", drops: 6, winrate: null }]
   },
   {
     nom: "Chemical Storage",
     x: 67,
     y: 37,
     size: 8,
-    equipes: [
-      { nom: "ZIGOUIGOUI", drops: 4, winrate: 0 }
-    ]
+    equipes: [ ]
   },
   {
     nom: "Area 22B",
     x: 69,
     y: 20,
     size: 8,
-    equipes: []
+    equipes: [{ nom: "Black Templars", drops: 1, winrate: null }]
   },
   {
     nom: "Combat Training",
     x: 81,
     y: 32,
     size: 8,
-    equipes: [
-      { nom: "HARD TIMES", drops: 2, winrate: 0 }
-    ]
+    equipes: [ ]
   },
   {
     nom: "The Seal",
     x: 76,
     y: 47,
     size: 8,
-    equipes: [
-      { nom: "Try Again", drops: 1, winrate: null }
-    ]
+    equipes: [ ]
   },
   {
     nom: "Radar Site",
@@ -155,7 +160,8 @@ const zones = [
     y: 56,
     size: 8,
     equipes: [
-      { nom: "Try Again", drops: 2, winrate: null }
+      { nom: "4 AND HALF SWEDE", drops: 5, winrate: null },
+      { nom: "Loot Goblins", drops: 1, winrate: null }
     ]
   },
   {
@@ -164,8 +170,8 @@ const zones = [
     y: 76.5,
     size: 8,
     equipes: [
-      { nom: "HARD TIMES", drops: 3, winrate: null },
-      { nom: "67 on the field", drops: 1, winrate: null }
+      { nom: "Loot Goblins", drops: 1, winrate: null },
+      { nom: "Nothing But Uncs", drops: 6, winrate: null }
     ]
   },
   {
@@ -174,8 +180,8 @@ const zones = [
     y: 95,
     size: 8,
     equipes: [
-      { nom: "BurnsFamilyTeam", drops: 4, winrate: 25 },
-      { nom: "UAE GAMING", drops: 1, winrate: 0 }
+      { nom: "Black Templars", drops: 2, winrate: null },
+      { nom: "Maricarmen", drops: 1, winrate: 0 }
     ]
   }
 
